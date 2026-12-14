@@ -20,7 +20,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--red);color:#fff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;opacity:.07;mix-blend-mode:overlay}
 
 header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 clamp(16px,3vw,40px);z-index:10;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 header.solid{background:rgba(10,10,10,.92);border-color:var(--line)}
@@ -32,7 +31,6 @@ header .dot{display:inline-block;width:7px;height:7px;border-radius:50%;backgrou
 </style>
 </head>
 <body>
-<canvas id="grain" width="160" height="160" aria-hidden="true"></canvas>
 
 <header id="hdr">
   <a class="me" href="#top"><span class="dot"></span>Ethan Loh</a>
@@ -46,7 +44,6 @@ header .dot{display:inline-block;width:7px;height:7px;border-radius:50%;backgrou
 .pan{all:unset;position:absolute;display:block;cursor:pointer;backface-visibility:hidden;background:#141414;opacity:0;transition:opacity 1.2s}
 .pan.in{opacity:1}
 .pan img,.pan video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:filter .45s}
-.pan.r1{-webkit-box-reflect:below 6px linear-gradient(transparent 62%,rgba(255,255,255,.16))}
 .ring.hv .pan img,.ring.hv .pan video{filter:brightness(.35) saturate(.5)}
 .ring.hv .pan:hover img,.ring.hv .pan:hover video{filter:none}
 .pan:focus-visible{outline:2px solid var(--red);outline-offset:3px}
@@ -175,7 +172,7 @@ const P=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
-const media=(p,lazy)=>p.m?`<video src="${p.m}" muted loop autoplay playsinline preload="${lazy?'metadata':'auto'}" aria-hidden="true"></video>`:`<img${lazy?' loading="lazy"':''} alt="" src="${cdn+p.g}">`;
+const media=(p,lazy)=>p.m?`<video src="${p.m}" muted loop ${lazy?'':'autoplay '}playsinline preload="${lazy?'metadata':'auto'}" aria-hidden="true"></video>`:`<img${lazy?' loading="lazy"':''} alt="" src="${cdn+p.g}">`;
 const slug=p=>p.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -198,21 +195,24 @@ ring.addEventListener('pointerover',e=>{const b=e.target.closest('.pan');if(b){r
 ring.addEventListener('pointerout',e=>{const t=e.relatedTarget;if(!t||!t.closest||!t.closest('.pan')){ring.classList.remove('hv');now.innerHTML=defNow}});
 ring.addEventListener('click',e=>{const b=e.target.closest('.pan');if(b&&moved<6)open(+b.dataset.i)});
 addEventListener('keydown',e=>{if($('player').classList.contains('open'))return;if(e.key==='ArrowLeft')vel=3;if(e.key==='ArrowRight')vel=-3});
-let onScreen=true;new IntersectionObserver(es=>onScreen=es[0].isIntersecting).observe(stg);
+let onScreen=true;new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;pans.forEach(p=>{if(p.v){if(onScreen&&p.vis)p.v.play().catch(()=>{});else p.v.pause()}})}).observe(stg);
+const PB=mob?520:780;stg.style.perspective=PB+'px';
+pans.forEach(p=>{p.v=p.el.querySelector('video');p.vis=true});
 (function loop(){
-  if(onScreen){
+  if(onScreen&&document.body.style.overflow!=='hidden'){
     if(!down){vel*=.955;ang+=vel+(still?0:-.035)}
     boost*=.97;tilt+=(tt-tilt)*.05;
-    const sp=Math.min(Math.abs(vel),6),P0=(mob?520:780)-sp*45-boost*260;
-    stg.style.perspective=P0+'px';
-    ring.style.transform=`translateZ(${P0.toFixed(1)}px) rotateX(${tilt.toFixed(2)}deg) rotateY(${ang.toFixed(3)}deg)`;
-    for(const p of pans){const d=((p.a+ang)%360+540)%360-180;p.el.style.visibility=Math.abs(d)<95?'visible':'hidden'}
+    const pull=Math.min(Math.abs(vel),6)*45+boost*260;
+    ring.style.transform=`translate3d(0,0,${(PB-pull).toFixed(1)}px) rotateX(${tilt.toFixed(2)}deg) rotateY(${ang.toFixed(3)}deg)`;
+    for(const p of pans){const d=((p.a+ang)%360+540)%360-180,v=Math.abs(d)<82;
+      if(v!==p.vis){p.vis=v;p.el.style.visibility=v?'visible':'hidden';if(p.v){if(v)p.v.play().catch(()=>{});else p.v.pause()}}}
   }
   requestAnimationFrame(loop)})();
 
 /* all work grid */
 $('count').textContent=P.length+' projects';
 $('grid').innerHTML=P.map((p,i)=>`<button class="item" data-i="${i}"><div class="im">${media(p,true)}</div><div class="tx"><b>${esc(p.t)}</b><span>${p.y}</span></div><span class="ty">${esc(p.k)}</span></button>`).join('');
+{const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{rootMargin:'200px'});$('grid').querySelectorAll('video').forEach(v=>{v.autoplay=false;v.pause();io.observe(v)})}
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)open(+b.dataset.i)});
 
 /* header */
@@ -235,9 +235,6 @@ $('prev').onclick=()=>open((cur+P.length-1)%P.length);
 {const h=location.hash.slice(1),k=P.findIndex(p=>slug(p)===h);if(k>=0)setTimeout(()=>open(k),600)}
 addEventListener('keydown',e=>{if(!pl.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open((cur+1)%P.length);if(e.key==='ArrowLeft')open((cur+P.length-1)%P.length)});
 
-/* film grain */
-const gc=$('grain'),gx=gc.getContext('2d'),gi=gx.createImageData(160,160);let gf=0;
-(function grain(){if(!still&&(gf++%3===0)){const d=gi.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(gi,0,0)}if(!still)requestAnimationFrame(grain)})();
 }
 </script>
 </body>
