@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ethan Loh — Cinematographer and director</title>
+<meta name="description" content="Ethan Loh is a cinematographer and director working between Orange County and Los Angeles. Short films, music videos, commercials and documentary.">
+<meta property="og:title" content="Ethan Loh — Cinematographer and director">
+<meta property="og:description" content="Short films, music videos, commercials and documentary. Orange County / Los Angeles.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e0301e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0a;--ink:#ecebe7;--dim:#7d7c78;--line:#1f1f1f;--red:#e0301e;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--red);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#grain{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30;opacity:.07;mix-blend-mode:overlay}
+
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 clamp(16px,3vw,40px);z-index:10;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(10,10,10,.92);border-color:var(--line)}
+header nav{display:flex;gap:clamp(14px,2vw,28px)}
+header a{color:var(--dim);transition:color .2s}header a:hover{color:var(--ink)}
+header .me{color:var(--ink);font-weight:500}
+header .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:9px;vertical-align:1px;animation:rec 2s steps(1) infinite}
+@keyframes rec{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<canvas id="grain" width="160" height="160" aria-hidden="true"></canvas>
+
+<header id="hdr">
+  <a class="me" href="#top"><span class="dot"></span>Ethan Loh</a>
+  <nav><a href="#all">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
+
+<style>
+#top{position:relative;height:100svh;min-height:560px;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#top.dg{cursor:grabbing}
+.ring{position:absolute;left:50%;top:44%;transform-style:preserve-3d;will-change:transform}
+.pan{all:unset;position:absolute;display:block;cursor:pointer;backface-visibility:hidden;background:#141414;opacity:0;transition:opacity 1.2s}
+.pan.in{opacity:1}
+.pan img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:filter .45s}
+.pan.r1{-webkit-box-reflect:below 6px linear-gradient(transparent 62%,rgba(255,255,255,.16))}
+.ring.hv .pan img{filter:brightness(.35) saturate(.5)}
+.ring.hv .pan:hover img{filter:none}
+.pan:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.vign{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,transparent 16%,transparent 84%,var(--bg) 100%),linear-gradient(0deg,var(--bg) 0,transparent 30%)}
+.card{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
+.card h1{margin:0;font-size:clamp(40px,7.5vw,112px);line-height:.9;letter-spacing:-.045em;font-weight:600;opacity:0;transform:translateY(24px);transition:opacity 1.2s .5s,transform 1.4s .5s cubic-bezier(.2,.7,.2,1)}
+.card p{margin:10px 0 0;color:var(--dim);font-size:14px;opacity:0;transition:opacity 1.2s .9s}
+.card .now{text-align:right;font-size:13px;color:var(--dim);min-height:2.6em;opacity:0;transition:opacity 1.2s 1.1s}
+.card .now b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.ready .card h1{opacity:1;transform:none}.ready .card p,.ready .card .now{opacity:1}
+@media (max-width:640px){.card{flex-direction:column;align-items:flex-start}.card .now{text-align:left}}
+</style>
+<section id="top" aria-label="Showreel wall">
+  <div class="ring" id="ring"></div>
+  <div class="vign"></div>
+  <div class="card">
+    <div><h1>Ethan Loh</h1><p>Cinematographer and director — Orange County / Los Angeles</p></div>
+    <div class="now" id="now">Drag to spin<br>Click a frame to watch</div>
+  </div>
+</section>
+
+<style>
+#all{padding:clamp(72px,10vw,140px) clamp(16px,3vw,40px) clamp(48px,6vw,80px)}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:28px}
+.head h2,#about h2,#contact h2{margin:0;font-size:13px;font-weight:400;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(20px,2.4vw,36px) clamp(12px,1.6vw,24px)}
+.item{all:unset;display:block;cursor:pointer}
+.item .im{aspect-ratio:4/3;overflow:hidden;background:#141414}
+.item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.85)}
+.item:hover img,.item:focus-visible img{transform:scale(1.04);filter:none}
+.item .tx{display:flex;justify-content:space-between;gap:12px;padding-top:12px}
+.item b{font-weight:500;font-size:16px}
+.item span{color:var(--dim);font-size:13px;white-space:nowrap}
+.item .ty{display:block;color:var(--dim);font-size:13px}
+.item:focus-visible{outline:2px solid var(--red);outline-offset:6px}
+</style>
+<section id="all">
+  <div class="head"><h2>All work</h2><h2 id="count"></h2></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+#about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);padding:clamp(72px,10vw,140px) clamp(16px,3vw,40px);border-top:1px solid var(--line)}
+#about .bio{font-size:clamp(22px,2.6vw,36px);line-height:1.25;letter-spacing:-.015em;margin:0 0 48px;max-width:28ch}
+#about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px}
+#about h3{margin:0 0 10px;font-size:13px;font-weight:400;color:var(--dim)}
+#about ul{list-style:none;margin:0;padding:0}
+#about li{padding:5px 0;border-bottom:1px solid var(--line)}
+#about i{font-style:normal;color:var(--ink)}
+#about .bg{margin:0;color:#b9b8b3}
+@media (max-width:800px){#about{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <h2>About</h2>
+  <div>
+    <p class="bio">I'm a cinematographer and director working between Orange County and Los Angeles, and a Film and Television Production student at Chapman University's Dodge College.</p>
+    <div class="cols">
+      <div>
+        <h3>Background</h3>
+        <p class="bg">I grew up in front of the camera: commercials from age four, then voice roles on Nickelodeon's <i>The Loud House</i> and DreamWorks' <i>Abominable and the Invisible City</i>, plus ADR on <i>Turning Red</i>. Now I work behind it, shooting narrative, music videos, commercials, documentary, sports and live feed.</p>
+      </div>
+      <div>
+        <h3>Roles</h3>
+        <ul><li>Director of photography</li><li>1st AC</li><li>Director</li><li>Camera operator</li><li>Editor</li></ul>
+      </div>
+      <div>
+        <h3>Kit — available to rent, with or without me</h3>
+        <ul><li>Sony FX6</li><li>Tilta Nucleus-M wireless follow focus</li><li>SmallHD Cine 7</li><li>Teradek Bolt 4K LT</li><li>Hollyland Solidcom SE, 9 headsets</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{padding:clamp(72px,10vw,140px) clamp(16px,3vw,40px) 28px;border-top:1px solid var(--line)}
+#contact .big{display:inline-block;margin:18px 0 44px;font-size:clamp(30px,6.6vw,104px);line-height:1;letter-spacing:-.04em;font-weight:600;word-break:break-word;transition:color .25s}
+#contact .big:hover{color:var(--red)}
+#contact .row{display:flex;flex-wrap:wrap;gap:12px 40px}
+#contact .row a{color:var(--dim);transition:color .2s}#contact .row a:hover{color:var(--ink)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:110px;font-size:13px;color:var(--dim)}
+</style>
+<section id="contact">
+  <h2>Available for music videos, commercials, narrative and sports work.</h2>
+  <a class="big" href="mailto:ethanlohfilm@gmail.com">ethanlohfilm@gmail.com</a>
+  <div class="row">
+    <a href="https://instagram.com/ethanloh.dp" target="_blank" rel="noopener">Instagram — @ethanloh.dp</a>
+    <a href="tel:9496321662">Phone — 949-632-1662</a>
+  </div>
+  <footer><span>© 2026 Ethan Loh</span><a href="#top">Back to top ↑</a></footer>
+</section>
+
+<style>
+#player{position:fixed;inset:0;background:rgba(6,6,6,.97);color:#eee;z-index:20;display:flex;flex-direction:column;padding:14px clamp(16px,3vw,40px) 22px;opacity:0;pointer-events:none;transition:opacity .4s}
+#player.open{opacity:1;pointer-events:auto}
+#player .top{display:flex;justify-content:space-between;align-items:center;height:36px;margin-bottom:14px;font-size:14px;color:var(--dim)}
+#player button{all:unset;cursor:pointer;color:var(--dim);padding:8px 0 8px 18px;transition:color .2s}
+#player button:hover,#player button:focus-visible{color:#fff}
+#player .frame{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;transform:scale(.97);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#player.open .frame{transform:none}
+#player iframe{width:100%;max-height:100%;aspect-ratio:16/9;border:0;background:#000}
+#player .meta{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 32px;padding-top:16px;font-size:13px;color:var(--dim)}
+#player .meta b{color:#eee;font-weight:500;font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;display:block;margin-bottom:2px}
+</style>
+<div id="player" role="dialog" aria-modal="true" aria-label="Film player">
+  <div class="top"><span id="pn"></span><div><button id="prev">Prev</button><button id="next">Next</button><button id="close">Close</button></div></div>
+  <div class="frame" id="frame"></div>
+  <div class="meta"><div id="pm"></div><div id="pc" style="max-width:520px"></div></div>
+</div>
+
+<script>
+{
+const cdn='https://cdn.myportfolio.com/80a93bdf-e74b-4595-9041-fadf6e99337f/';
+const P=[
+  {t:'Fortune in Our Hands',y:2026,k:'Short film',g:'edd153b7-0a8b-4643-b94c-294d2253c969_rwc_180x60x440x330x440.gif?h=8fbe4a70ae3c06adfee61fdc44a8f1e9',v:'KSArYUEQvoq'},
+  {t:'Shameless',y:2026,k:'Commercial',g:'4e04d99e-95f0-40cd-a8d0-8fd537108883_rwc_100x0x599x450x599.gif?h=f79760feae57020c0f29504e518f8796',v:'LWaKT22s9m2'},
+  {t:"Clash of Classes: Seniors '26",y:2026,k:'Music video / commercial',g:'4f28aea8-a4be-4c4f-8386-2685e82619c0_rwc_190x68x419x314x419.gif?h=1317e10f3587e2bc07d84f1f7bab4a3e',v:'-bhFS6qNZAS'},
+  {t:"Clash of Classes: Juniors '26",y:2025,k:'Music video / commercial',c:'Directed by Ellie Elam, Ethan Loh, Katie Shohdy. DP: Ethan Loh. Edit: Ellie Elam, Ethan Loh, Katie Balagot.',g:'3b6c2c40-c8b2-452e-9b88-85061b6be5f9_rwc_40x0x640x480x640.gif?h=cb796892ce12bb108303891b82ddcae3',v:'AatzxWo3Y6v'},
+  {t:'How We Overthrew NASA',y:2026,k:'Short film',g:'ac229969-19fc-43ba-a448-dbcfe7658f1d_rwc_107x0x640x480x640.gif?h=65385884ed61d519eb937612f1c02189',v:'K3Y6db4rs8U'},
+  {t:'CV Basketball Mixed Media',y:2025,k:'Commercial',g:'20ec3c02-d6ca-4b90-ba88-fcdb5ce4d048_rwc_70x0x421x316x421.gif?h=efb52bea85fd42f611a44c69092fc50a',v:'5m5FZiWkBPF'},
+  {t:'Mist',y:2025,k:'Commercial',g:'63c1350a-6bff-499f-862d-00b57a42faa9_rwc_70x0x421x316x421.gif?h=5a0d79981c0f77128655dfe432bf3bcd',v:'K_byzs8FVGD'},
+  {t:'Legacy',y:2025,k:'Short doc / spot feature',g:'5cc19f6b-9401-49a0-92be-1b5c8006bdc4_rwc_121x0x719x540x719.gif?h=d9bf8a4d4b2e2d33f7ef856f90562811',v:'5zAg4Q2A2W_'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* 3D wall */
+const stg=$('top'),ring=$('ring'),now=$('now');
+const N=16,mob=innerWidth<700,W=mob?190:Math.min(330,Math.max(250,innerWidth*.22)),H=Math.round(W*.75),G=mob?10:16,R=N*(W+G)/(2*Math.PI);
+let html='';
+for(let r=0;r<2;r++)for(let i=0;i<N;i++){const k=(i+r*3)%P.length,p=P[k],th=i*360/N+(r?180/N:0),y=(r?1:-1)*(H/2+G/2);
+  html+=`<button class="pan r${r}" data-i="${k}" data-a="${th}" style="width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:rotateY(${th}deg) translateZ(${-R}px) translateY(${y}px)" aria-label="Watch ${esc(p.t)}"><img alt="" src="${cdn+p.g}"></button>`}
+ring.innerHTML=html;
+const pans=[...ring.children].map(el=>({el,a:+el.dataset.a}));
+let ang=still?0:150,vel=still?0:-5.5,tilt=0,tt=0,down=false,lx=0,moved=0,boost=still?0:1;
+pans.forEach((p,i)=>setTimeout(()=>p.el.classList.add('in'),still?0:200+i*35));
+requestAnimationFrame(()=>document.body.classList.add('ready'));
+const defNow=now.innerHTML;
+stg.addEventListener('pointerdown',e=>{down=true;moved=0;lx=e.clientX;vel=0;stg.classList.add('dg')});
+addEventListener('pointermove',e=>{tt=(e.clientY/innerHeight-.5)*-6;if(!down)return;const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);vel=dx*.11;ang+=vel});
+addEventListener('pointerup',()=>{down=false;stg.classList.remove('dg')});
+ring.addEventListener('pointerover',e=>{const b=e.target.closest('.pan');if(b){ring.classList.add('hv');const p=P[+b.dataset.i];now.innerHTML=`<b>${esc(p.t)}</b>${esc(p.k)} — ${p.y}`}});
+ring.addEventListener('pointerout',e=>{const t=e.relatedTarget;if(!t||!t.closest||!t.closest('.pan')){ring.classList.remove('hv');now.innerHTML=defNow}});
+ring.addEventListener('click',e=>{const b=e.target.closest('.pan');if(b&&moved<6)open(+b.dataset.i)});
+addEventListener('keydown',e=>{if($('player').classList.contains('open'))return;if(e.key==='ArrowLeft')vel=3;if(e.key==='ArrowRight')vel=-3});
+let onScreen=true;new IntersectionObserver(es=>onScreen=es[0].isIntersecting).observe(stg);
+(function loop(){
+  if(onScreen){
+    if(!down){vel*=.955;ang+=vel+(still?0:-.035)}
+    boost*=.97;tilt+=(tt-tilt)*.05;
+    const sp=Math.min(Math.abs(vel),6),P0=(mob?520:780)-sp*45-boost*260;
+    stg.style.perspective=P0+'px';
+    ring.style.transform=`translateZ(${P0.toFixed(1)}px) rotateX(${tilt.toFixed(2)}deg) rotateY(${ang.toFixed(3)}deg)`;
+    for(const p of pans){const d=((p.a+ang)%360+540)%360-180;p.el.style.visibility=Math.abs(d)<95?'visible':'hidden'}
+  }
+  requestAnimationFrame(loop)})();
+
+/* all work grid */
+$('count').textContent=P.length+' projects';
+$('grid').innerHTML=P.map((p,i)=>`<button class="item" data-i="${i}"><div class="im"><img loading="lazy" alt="" src="${cdn+p.g}"></div><div class="tx"><b>${esc(p.t)}</b><span>${p.y}</span></div><span class="ty">${esc(p.k)}</span></button>`).join('');
+$('grid').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)open(+b.dataset.i)});
+
+/* header */
+const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+
+/* player */
+let cur=0;const pl=$('player'),fr=$('frame');
+function open(i){cur=i;const p=P[i];
+  fr.innerHTML=`<iframe src="https://www-ccv.adobe.io/v1/player/ccv/${p.v}/embed?bgcolor=%23060606&api_key=BehancePro2View" allow="autoplay; fullscreen" allowfullscreen title="${esc(p.t)}"></iframe>`;
+  $('pm').innerHTML=`<b>${esc(p.t)}</b>${esc(p.k)} — ${p.y}`;
+  $('pc').textContent=p.c||'';
+  $('pn').textContent=(i+1)+' / '+P.length;
+  pl.classList.add('open');document.body.style.overflow='hidden';$('close').focus({preventScroll:true})}
+function close(){pl.classList.remove('open');setTimeout(()=>{if(!pl.classList.contains('open'))fr.innerHTML=''},400);document.body.style.overflow=''}
+$('close').onclick=close;
+$('next').onclick=()=>open((cur+1)%P.length);
+$('prev').onclick=()=>open((cur+P.length-1)%P.length);
+addEventListener('keydown',e=>{if(!pl.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open((cur+1)%P.length);if(e.key==='ArrowLeft')open((cur+P.length-1)%P.length)});
+
+/* film grain */
+const gc=$('grain'),gx=gc.getContext('2d'),gi=gx.createImageData(160,160);let gf=0;
+(function grain(){if(!still&&(gf++%3===0)){const d=gi.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(gi,0,0)}if(!still)requestAnimationFrame(grain)})();
+}
+</script>
+</body>
+</html>
