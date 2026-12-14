@@ -45,10 +45,10 @@ header .dot{display:inline-block;width:7px;height:7px;border-radius:50%;backgrou
 .ring{position:absolute;left:50%;top:44%;transform-style:preserve-3d;will-change:transform}
 .pan{all:unset;position:absolute;display:block;cursor:pointer;backface-visibility:hidden;background:#141414;opacity:0;transition:opacity 1.2s}
 .pan.in{opacity:1}
-.pan img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:filter .45s}
+.pan img,.pan video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;transition:filter .45s}
 .pan.r1{-webkit-box-reflect:below 6px linear-gradient(transparent 62%,rgba(255,255,255,.16))}
-.ring.hv .pan img{filter:brightness(.35) saturate(.5)}
-.ring.hv .pan:hover img{filter:none}
+.ring.hv .pan img,.ring.hv .pan video{filter:brightness(.35) saturate(.5)}
+.ring.hv .pan:hover img,.ring.hv .pan:hover video{filter:none}
 .pan:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .vign{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0,transparent 16%,transparent 84%,var(--bg) 100%),linear-gradient(0deg,var(--bg) 0,transparent 30%)}
 .card{position:absolute;left:clamp(16px,3vw,40px);right:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none}
@@ -75,8 +75,8 @@ header .dot{display:inline-block;width:7px;height:7px;border-radius:50%;backgrou
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(20px,2.4vw,36px) clamp(12px,1.6vw,24px)}
 .item{all:unset;display:block;cursor:pointer}
 .item .im{aspect-ratio:4/3;overflow:hidden;background:#141414}
-.item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.85)}
-.item:hover img,.item:focus-visible img{transform:scale(1.04);filter:none}
+.item img,.item video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.85)}
+.item:hover img,.item:focus-visible img,.item:hover video,.item:focus-visible video{transform:scale(1.04);filter:none}
 .item .tx{display:flex;justify-content:space-between;gap:12px;padding-top:12px}
 .item b{font-weight:500;font-size:16px}
 .item span{color:var(--dim);font-size:13px;white-space:nowrap}
@@ -160,6 +160,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
 {
 const cdn='https://cdn.myportfolio.com/80a93bdf-e74b-4595-9041-fadf6e99337f/';
 const P=[
+  {t:"A Visit to Nana's",y:2026,k:'Short film',c:'Film by Oliver Jones.',m:'media/a-visit-to-nanas.mp4',yt:'RDy2Yu5m9ck'},
   {t:'Fortune in Our Hands',y:2026,k:'Short film',g:'edd153b7-0a8b-4643-b94c-294d2253c969_rwc_180x60x440x330x440.gif?h=8fbe4a70ae3c06adfee61fdc44a8f1e9',v:'KSArYUEQvoq'},
   {t:'Shameless',y:2026,k:'Commercial',g:'4e04d99e-95f0-40cd-a8d0-8fd537108883_rwc_100x0x599x450x599.gif?h=f79760feae57020c0f29504e518f8796',v:'LWaKT22s9m2'},
   {t:"Clash of Classes: Seniors '26",y:2026,k:'Music video / commercial',g:'4f28aea8-a4be-4c4f-8386-2685e82619c0_rwc_190x68x419x314x419.gif?h=1317e10f3587e2bc07d84f1f7bab4a3e',v:'-bhFS6qNZAS'},
@@ -171,6 +172,8 @@ const P=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
+const media=(p,lazy)=>p.m?`<video src="${p.m}" muted loop autoplay playsinline preload="${lazy?'metadata':'auto'}" aria-hidden="true"></video>`:`<img${lazy?' loading="lazy"':''} alt="" src="${cdn+p.g}">`;
+const slug=p=>p.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* 3D wall */
@@ -178,7 +181,7 @@ const stg=$('top'),ring=$('ring'),now=$('now');
 const N=16,mob=innerWidth<700,W=mob?190:Math.min(330,Math.max(250,innerWidth*.22)),H=Math.round(W*.75),G=mob?10:16,R=N*(W+G)/(2*Math.PI);
 let html='';
 for(let r=0;r<2;r++)for(let i=0;i<N;i++){const k=(i+r*3)%P.length,p=P[k],th=i*360/N+(r?180/N:0),y=(r?1:-1)*(H/2+G/2);
-  html+=`<button class="pan r${r}" data-i="${k}" data-a="${th}" style="width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:rotateY(${th}deg) translateZ(${-R}px) translateY(${y}px)" aria-label="Watch ${esc(p.t)}"><img alt="" src="${cdn+p.g}"></button>`}
+  html+=`<button class="pan r${r}" data-i="${k}" data-a="${th}" style="width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px;transform:rotateY(${th}deg) translateZ(${-R}px) translateY(${y}px)" aria-label="Watch ${esc(p.t)}">${media(p)}</button>`}
 ring.innerHTML=html;
 const pans=[...ring.children].map(el=>({el,a:+el.dataset.a}));
 let ang=still?0:150,vel=still?0:-5.5,tilt=0,tt=0,down=false,lx=0,moved=0,boost=still?0:1;
@@ -206,7 +209,7 @@ let onScreen=true;new IntersectionObserver(es=>onScreen=es[0].isIntersecting).ob
 
 /* all work grid */
 $('count').textContent=P.length+' projects';
-$('grid').innerHTML=P.map((p,i)=>`<button class="item" data-i="${i}"><div class="im"><img loading="lazy" alt="" src="${cdn+p.g}"></div><div class="tx"><b>${esc(p.t)}</b><span>${p.y}</span></div><span class="ty">${esc(p.k)}</span></button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>`<button class="item" data-i="${i}"><div class="im">${media(p,true)}</div><div class="tx"><b>${esc(p.t)}</b><span>${p.y}</span></div><span class="ty">${esc(p.k)}</span></button>`).join('');
 $('grid').addEventListener('click',e=>{const b=e.target.closest('.item');if(b)open(+b.dataset.i)});
 
 /* header */
@@ -215,15 +218,18 @@ const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',sc
 /* player */
 let cur=0;const pl=$('player'),fr=$('frame');
 function open(i){cur=i;const p=P[i];
-  fr.innerHTML=`<iframe src="https://www-ccv.adobe.io/v1/player/ccv/${p.v}/embed?bgcolor=%23060606&api_key=BehancePro2View" allow="autoplay; fullscreen" allowfullscreen title="${esc(p.t)}"></iframe>`;
+  const src=p.yt?`https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0&modestbranding=1`:`https://www-ccv.adobe.io/v1/player/ccv/${p.v}/embed?bgcolor=%23060606&api_key=BehancePro2View`;
+  fr.innerHTML=`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(p.t)}"></iframe>`;
+  history.replaceState(null,'','#'+slug(p));
   $('pm').innerHTML=`<b>${esc(p.t)}</b>${esc(p.k)} — ${p.y}`;
   $('pc').textContent=p.c||'';
   $('pn').textContent=(i+1)+' / '+P.length;
   pl.classList.add('open');document.body.style.overflow='hidden';$('close').focus({preventScroll:true})}
-function close(){pl.classList.remove('open');setTimeout(()=>{if(!pl.classList.contains('open'))fr.innerHTML=''},400);document.body.style.overflow=''}
+function close(){pl.classList.remove('open');history.replaceState(null,'',location.pathname);setTimeout(()=>{if(!pl.classList.contains('open'))fr.innerHTML=''},400);document.body.style.overflow=''}
 $('close').onclick=close;
 $('next').onclick=()=>open((cur+1)%P.length);
 $('prev').onclick=()=>open((cur+P.length-1)%P.length);
+{const h=location.hash.slice(1),k=P.findIndex(p=>slug(p)===h);if(k>=0)setTimeout(()=>open(k),600)}
 addEventListener('keydown',e=>{if(!pl.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open((cur+1)%P.length);if(e.key==='ArrowLeft')open((cur+P.length-1)%P.length)});
 
 /* film grain */
