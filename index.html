@@ -161,6 +161,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-
 const cdn='https://cdn.myportfolio.com/80a93bdf-e74b-4595-9041-fadf6e99337f/';
 const P=[
   {t:"A Visit to Nana's",y:2026,k:'Short film',c:'Film by Oliver Jones. DP: Ethan Loh.',m:'media/a-visit-to-nanas.mp4',yt:'RDy2Yu5m9ck'},
+  {t:'Sewn Shut',y:2026,k:'Short film',m:'media/sewn-shut.mp4',soon:1},
   {t:'Fortune in Our Hands',y:2026,k:'Short film',g:'edd153b7-0a8b-4643-b94c-294d2253c969_rwc_180x60x440x330x440.gif?h=8fbe4a70ae3c06adfee61fdc44a8f1e9',v:'KSArYUEQvoq'},
   {t:'Shameless',y:2026,k:'Commercial',g:'4e04d99e-95f0-40cd-a8d0-8fd537108883_rwc_100x0x599x450x599.gif?h=f79760feae57020c0f29504e518f8796',v:'LWaKT22s9m2'},
   {t:"Clash of Classes: Seniors '26",y:2026,k:'Music video / commercial',g:'4f28aea8-a4be-4c4f-8386-2685e82619c0_rwc_190x68x419x314x419.gif?h=1317e10f3587e2bc07d84f1f7bab4a3e',v:'-bhFS6qNZAS'},
@@ -219,10 +220,10 @@ const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',sc
 let cur=0;const pl=$('player'),fr=$('frame');
 function open(i){cur=i;const p=P[i];
   const src=p.yt?`https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0&modestbranding=1`:`https://www-ccv.adobe.io/v1/player/ccv/${p.v}/embed?bgcolor=%23060606&api_key=BehancePro2View`;
-  fr.innerHTML=`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(p.t)}"></iframe>`;
+  fr.innerHTML=p.soon?`<video src="${p.m}" autoplay muted loop playsinline style="width:100%;max-height:100%;aspect-ratio:16/9;background:#000;object-fit:contain"></video>`:`<iframe src="${src}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="${esc(p.t)}"></iframe>`;
   history.replaceState(null,'','#'+slug(p));
   $('pm').innerHTML=`<b>${esc(p.t)}</b>${esc(p.k)} — ${p.y}`;
-  $('pc').textContent=p.c||'';
+  $('pc').textContent=(p.c||'')+(p.soon?(p.c?' ':'')+'Full film coming soon.':'');
   $('pn').textContent=(i+1)+' / '+P.length;
   pl.classList.add('open');document.body.style.overflow='hidden';$('close').focus({preventScroll:true})}
 function close(){pl.classList.remove('open');history.replaceState(null,'',location.pathname);setTimeout(()=>{if(!pl.classList.contains('open'))fr.innerHTML=''},400);document.body.style.overflow=''}
