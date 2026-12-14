@@ -181,7 +181,7 @@ const stg=$('top'),ring=$('ring'),now=$('now');
 const N=16,mob=innerWidth<700,W=mob?190:Math.min(330,Math.max(250,innerWidth*.22)),H=Math.round(W*.75),G=mob?10:16,R=N*(W+G)/(2*Math.PI);
 let html='';
 for(let r=0;r<2;r++)for(let i=0;i<N;i++){const k=(i+r*3)%P.length,p=P[k],th=i*360/N+(r?180/N:0),y=(r?1:-1)*(H/2+G/2);
-  html+=`<button class="pan r${r}" data-i="${k}" data-a="${th}" data-y="${y}" style="width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px" aria-label="Watch ${esc(p.t)}">${p.m?`<canvas width="${Math.round(W*1.5)}" height="${Math.round(H*1.5)}"></canvas>`:media(p)}</button>`}
+  html+=`<button class="pan r${r}" data-i="${k}" data-a="${th}" data-y="${y}" style="width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px" aria-label="Watch ${esc(p.t)}">${p.m?`<canvas width="${Math.round(W)}" height="${Math.round(H)}"></canvas>`:media(p)}</button>`}
 ring.innerHTML=html;
 const pans=[...ring.children].map(el=>({el,a:+el.dataset.a,y:+el.dataset.y}));
 let ang=still?0:150,vel=still?0:-5.5,tilt=0,tt=0,down=false,lx=0,moved=0,boost=still?0:1;
@@ -197,15 +197,15 @@ ring.addEventListener('click',e=>{const b=e.target.closest('.pan');if(b&&moved<6
 addEventListener('keydown',e=>{if($('player').classList.contains('open'))return;if(e.key==='ArrowLeft')vel=3;if(e.key==='ArrowRight')vel=-3});
 let onScreen=true;new IntersectionObserver(es=>{onScreen=es[0].isIntersecting;Object.values(srcs).forEach(v=>{if(onScreen)v.play().catch(()=>{});else v.pause()})}).observe(stg);
 const PB=mob?520:780;ring.style.perspective=PB+'px';
-const srcs={};P.forEach((p,i)=>{if(p.m){const v=document.createElement('video');Object.assign(v,{src:p.m,muted:true,loop:true,playsInline:true,autoplay:true,preload:'auto'});v.setAttribute('muted','');v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.append(v);v.play().catch(()=>{});srcs[i]=v}});
+const srcs={};P.forEach((p,i)=>{if(p.m){const v=document.createElement('video');Object.assign(v,{src:p.m,muted:true,loop:true,playsInline:true,autoplay:true,preload:'auto'});v.setAttribute('muted','');v.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none';document.body.append(v);v.play().catch(()=>{});srcs[i]=v;v.f=1;if(v.requestVideoFrameCallback){const t=()=>{v.f++;v.requestVideoFrameCallback(t)};v.requestVideoFrameCallback(t)}else v.f=-1}});
 pans.forEach(p=>{p.c=p.el.querySelector('canvas');p.x=p.c&&p.c.getContext('2d');p.s=srcs[+p.el.dataset.i];p.vis=null});
-const draw=p=>{const v=p.s,c=p.c;if(!v||v.readyState<2)return;const vw=v.videoWidth,vh=v.videoHeight,cw=c.width,ch=c.height,sc=Math.max(cw/vw,ch/vh),w=cw/sc,h=ch/sc;p.x.drawImage(v,(vw-w)/2,(vh-h)/2,w,h,0,0,cw,ch)};
+const draw=p=>{const v=p.s,c=p.c;if(!v||v.readyState<2||(v.f>0&&p.f===v.f))return;p.f=v.f;const vw=v.videoWidth,vh=v.videoHeight,cw=c.width,ch=c.height,sc=Math.max(cw/vw,ch/vh),w=cw/sc,h=ch/sc;p.x.drawImage(v,(vw-w)/2,(vh-h)/2,w,h,0,0,cw,ch)};
 (function loop(){
   if(onScreen&&document.body.style.overflow!=='hidden'){
     if(!down){vel*=.955;ang+=vel+(still?0:-.035)}
-    boost*=.97;tilt+=(tt-tilt)*.05;
+    boost=boost>.002?boost*.97:0;tilt+=(tt-tilt)*.05;
     const z=(PB-(Math.min(Math.abs(vel),6)*45+boost*260)).toFixed(1),tx=tilt.toFixed(2);
-    for(const p of pans){const d=((p.a+ang)%360+540)%360-180,v=Math.abs(d)<80;
+    for(const p of pans){const d=((p.a+ang)%360+540)%360-180,v=Math.abs(d)<68;
       if(v!==p.vis){p.vis=v;p.el.style.visibility=v?'visible':'hidden'}
       if(v&&p.c)draw(p);
       if(v){p.el.style.transform=`translate3d(0,0,${z}px) rotateX(${tx}deg) rotateY(${d.toFixed(3)}deg) translate3d(0,${p.y}px,${-R.toFixed(1)}px)`;p.el.style.zIndex=100-Math.round(Math.abs(d))}}
