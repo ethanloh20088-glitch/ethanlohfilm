@@ -159,18 +159,18 @@ const cdn='https://cdn.myportfolio.com/80a93bdf-e74b-4595-9041-fadf6e99337f/';
 const P=[
   {t:"A Visit to Nana's",y:2026,k:'Short film',c:'Film by Oliver Jones. DP: Ethan Loh.',m:'media/a-visit-to-nanas.mp4',yt:'RDy2Yu5m9ck'},
   {t:'Hubba Makes Bubbles',y:2026,k:'Spec commercial',c:'Directed by Mercer Riley & Ethan Loh. DP: Ethan Loh.',m:'media/hubba-makes-bubbles.mp4',soon:1},
-  {t:'Worth It',y:2026,k:'Music video',c:'Music video for sixteenrain.',m:'media/worth-it.mp4',soon:1},
+  {t:'Worth It',y:2026,k:'Music video',c:'Music video for sixteenrain.',m:'media/worth-it.mp4?v=2',soon:1},
   {t:'Sewn Shut',y:2026,k:'Short film',m:'media/sewn-shut.mp4',soon:1},
   {t:'We Miss U Bro',y:2026,k:'Short film',m:'media/we-miss-u-bro.mp4?v=4',soon:1},
   {t:'Dear Brother',y:2026,k:'Short film',m:'media/dear-brother.mp4?v=2',soon:1},
-  {t:'Fortune in Our Hands',y:2026,k:'Short film',m:'media/fortune-in-our-hands.mp4',v:'KSArYUEQvoq'},
-  {t:'Shameless',y:2026,k:'Commercial',m:'media/shameless.mp4',v:'LWaKT22s9m2'},
+  {t:'Fortune in Our Hands',y:2026,k:'Short film',m:'media/fortune-in-our-hands.mp4?v=2',v:'KSArYUEQvoq'},
+  {t:'Shameless',y:2026,k:'Commercial',m:'media/shameless.mp4?v=2',v:'LWaKT22s9m2'},
   {t:"Clash of Classes: Seniors '26",y:2026,k:'Music video / commercial',g:'4f28aea8-a4be-4c4f-8386-2685e82619c0_rwc_190x68x419x314x419.gif?h=1317e10f3587e2bc07d84f1f7bab4a3e',v:'-bhFS6qNZAS'},
-  {t:"Clash of Classes: Juniors '26",y:2025,k:'Music video / commercial',c:'Directed by Ellie Elam, Ethan Loh, Katie Shohdy. DP: Ethan Loh. Edit: Ellie Elam, Ethan Loh, Katie Balagot.',g:'3b6c2c40-c8b2-452e-9b88-85061b6be5f9_rwc_40x0x640x480x640.gif?h=cb796892ce12bb108303891b82ddcae3',v:'AatzxWo3Y6v'},
-  {t:'How We Overthrew NASA',y:2026,k:'Short film',m:'media/how-we-overthrew-nasa.mp4',v:'K3Y6db4rs8U'},
+  {t:"Clash of Classes: Juniors '26",y:2025,k:'Music video / commercial',c:'Directed by Ellie Elam, Ethan Loh, Katie Shohdy. DP: Ethan Loh. Edit: Ellie Elam, Ethan Loh, Katie Balagot.',m:'media/clash-juniors.mp4',v:'AatzxWo3Y6v'},
+  {t:'How We Overthrew NASA',y:2026,k:'Short film',m:'media/how-we-overthrew-nasa.mp4?v=2',v:'K3Y6db4rs8U'},
   {t:'CV Basketball Mixed Media',y:2025,k:'Commercial',g:'20ec3c02-d6ca-4b90-ba88-fcdb5ce4d048_rwc_70x0x421x316x421.gif?h=efb52bea85fd42f611a44c69092fc50a',v:'5m5FZiWkBPF'},
-  {t:'Mist',y:2025,k:'Commercial',m:'media/mist.mp4',v:'K_byzs8FVGD'},
-  {t:'Legacy',y:2025,k:'Short doc / spot feature',g:'5cc19f6b-9401-49a0-92be-1b5c8006bdc4_rwc_121x0x719x540x719.gif?h=d9bf8a4d4b2e2d33f7ef856f90562811',v:'5zAg4Q2A2W_'}
+  {t:'Mist',y:2025,k:'Commercial',m:'media/mist.mp4?v=2',v:'K_byzs8FVGD'},
+  {t:'Legacy',y:2025,k:'Short doc / spot feature',m:'media/legacy.mp4',v:'5zAg4Q2A2W_'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -180,9 +180,9 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* 3D wall */
 const stg=$('top'),ring=$('ring'),now=$('now');
-const N=16,mob=innerWidth<700,W=mob?190:Math.min(330,Math.max(250,innerWidth*.22)),H=Math.round(W*.75),G=mob?10:16,R=N*(W+G)/(2*Math.PI);
+const N=Math.max(12,P.length),mob=innerWidth<700,W=mob?190:Math.min(330,Math.max(250,innerWidth*.22)),H=Math.round(W*.75),G=mob?10:16,R=N*(W+G)/(2*Math.PI);
 let html='';
-for(let r=0;r<2;r++)for(let i=0;i<N;i++){const k=(i+r*3)%P.length,p=P[k],th=i*360/N+(r?180/N:0),y=(r?1:-1)*(H/2+G/2);
+for(let r=0;r<2;r++)for(let i=0;i<N;i++){const k=(i+r*Math.floor(P.length/2))%P.length,p=P[k],th=i*360/N+(r?180/N:0),y=(r?1:-1)*(H/2+G/2);
   html+=`<button class="pan r${r}" data-i="${k}" data-a="${th}" data-y="${y}" style="width:${W}px;height:${H}px;margin:${-H/2}px 0 0 ${-W/2}px" aria-label="Watch ${esc(p.t)}">${p.m?`<canvas width="${Math.round(W)}" height="${Math.round(H)}"></canvas>`:media(p)}</button>`}
 ring.innerHTML=html;
 const pans=[...ring.children].map(el=>({el,a:+el.dataset.a,y:+el.dataset.y}));
